@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head> <title>Calculador de Média Escolar</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="stylesheet" href="calculadordemediaescolar.style.css">
+</head>
+<body>
+    <section>
+        <h1><b>Calculador de Média Escolar</b></h1>
+        <form id="media-form" onsubmit="calcularMedia(event)">
+            <button type="button" class="botao-menu" onclick="adicionarNota()"><br>+</br><b> Adicionar mais uma Nota</b></button>
+            <button type="button" class="botao-menu" onclick="removerNota()"><br>-</br><b>Remover última Nota </b></button>
+            <div id="caixinha-notas">
+            </div>
+            <button type="submit"><b>Calcular Média</b></button>
+        </form>
+        <div id="resultado"></div>
+    </section>
+    <script>
+    function adicionarNota(){   
+
+        let caixinha = document.getElementById("caixinha-notas");
+        let quantidade = caixinha.querySelectorAll("input").length + 1;
+
+        let novoLabel = document.createElement("label");
+        novoLabel.innerText = "Nota " + quantidade + ":";
+        let novoInput = document.createElement("input");
+        novoInput.type = "number";
+        novoInput.name = "nota" + quantidade;
+        caixinha.appendChild(novoLabel);
+        caixinha.appendChild(novoInput);
+    }
+
+    function removerNota(){
+        let caixinha = document.getElementById("caixinha-notas");
+        let inputs = caixinha.querySelectorAll("input");
+        if(inputs.length > 1){
+            caixinha.removeChild(inputs[inputs.length - 1]);
+            caixinha.removeChild(caixinha.lastChild);
+        } 
+    }   
+   async function calcularMedia(event) {
+         event.preventDefault();
+         let form = document.getElementById("media-form");
+         let dados = new FormData(form);
+         let resposta = await fetch("/calcular", {method: "POST", body: dados});
+         let resultado = await resposta.json();
+         document.getElementById("resultado").innerText = "Média: " + resultado.media;
+        }
+                
+</script>
+</body>
+</html>
